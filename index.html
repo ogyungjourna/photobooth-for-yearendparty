@@ -327,7 +327,10 @@ downloadBtn.addEventListener("click", ()=>{
 
 // --- THIS LINE WAS MISSING IN YOUR OLD FILE ---
 // It actually starts the camera when page loads
-initCamera();
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+  initCamera();
 updateTimerButton();
 </script>
 </body>
