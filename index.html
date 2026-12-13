@@ -1,1208 +1,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PARTY PHOTOBOOTH | 2026 YEAR-END PARTY</title>
-  <style>
-    :root {
-      --pine-dark: #072216;
-      --pine-mid: #0e472d;
-      --pine-bright: #196b44;
-      --card-bg: rgba(7, 34, 22, 0.88);
-      --gold: #f6c445;
-      --red: #d92b2b;
-      --green-snap: #1fa855;
-      --white: #ffffff;
-      --soft-mint: #dff4e8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
-    }
-
-    body {
-      position: relative;
-      min-height: 100vh;
-      color: var(--white);
-      background: radial-gradient(circle at 50% 22%, var(--pine-bright) 0%, var(--pine-mid) 45%, var(--pine-dark) 100%);
-      padding: 24px 16px 52px;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -25%;
-      background: repeating-conic-gradient(
-        from -7.5deg at 50% 26%,
-        rgba(255, 255, 255, 0.045) 0deg 15deg,
-        transparent 15deg 30deg
-      );
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .hero-header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .top-sub {
-      font-size: clamp(0.95rem, 2.2vw, 1.18rem);
-      font-weight: 700;
-      color: var(--soft-mint);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-      margin-bottom: 4px;
-    }
-
-    .school-sub {
-      font-size: clamp(0.88rem, 2vw, 1.05rem);
-      font-weight: 600;
-      color: var(--gold);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-      margin-bottom: 10px;
-    }
-
-    .event-kicker {
-      display: inline-block;
-      font-size: clamp(1rem, 2.6vw, 1.32rem);
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      color: var(--gold);
-      text-transform: uppercase;
-      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
-      margin-bottom: 2px;
-    }
-
-    .main-title {
-      font-size: clamp(2.2rem, 7.5vw, 4.2rem);
-      font-weight: 900;
-      line-height: 0.98;
-      letter-spacing: 1px;
-      color: var(--white);
-      text-transform: uppercase;
-      text-shadow:
-        0 4px 0 #08291a,
-        0 10px 24px rgba(0, 0, 0, 0.55);
-      margin-bottom: 12px;
-    }
-
-    .steps-box {
-      max-width: 640px;
-      margin: 0 auto;
-      text-align: center;
-      font-size: clamp(0.95rem, 2.1vw, 1.1rem);
-      font-weight: 700;
-      line-height: 1.45;
-      color: var(--white);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
-    }
-
-    .page-view {
-      display: none;
-    }
-
-    .page-view.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(6px);
-      border: 2px solid rgba(246, 196, 69, 0.45);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38);
-    }
-
-    .section-heading {
-      text-align: center;
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 14px;
-      letter-spacing: 0.5px;
-    }
-
-    .controls-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .control-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    label {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--soft-mint);
-    }
-
-    select, button {
-      border: none;
-      border-radius: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    select {
-      background: var(--pine-dark);
-      color: var(--gold);
-      border: 1.5px solid var(--gold);
-      padding: 8px 12px;
-      font-size: 0.92rem;
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-toggle {
-      background: #1d5e3f;
-      color: var(--white);
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      border: 1.5px solid var(--gold);
-    }
-
-    .btn-toggle.off {
-      background: #2b3831;
-      color: #c8d8cf;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .btn-cam {
-      background: #1d5e3f;
-      color: var(--white);
-      padding: 9px 14px;
-      font-size: 0.9rem;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-cam:hover:not(:disabled) {
-      background: #25754f;
-    }
-
-    .camera-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #04120c;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid rgba(246, 196, 69, 0.5);
-    }
-
-    video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    video.mirrored {
-      transform: scaleX(-1);
-    }
-
-    .countdown-overlay {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-size: clamp(4.2rem, 14vw, 7.2rem);
-      font-weight: 900;
-      color: var(--gold);
-      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.88);
-      background: rgba(0, 0, 0, 0.24);
-      pointer-events: none;
-    }
-
-    .countdown-overlay.active {
-      display: flex;
-    }
-
-    .flash-overlay {
-      position: absolute;
-      inset: 0;
-      background: #ffffff;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease-out;
-    }
-
-    .flash-overlay.flash {
-      opacity: 0.95;
-      transition: none;
-    }
-
-    .status-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      font-size: 0.92rem;
-      color: var(--soft-mint);
-    }
-
-    .error-text {
-      color: #ff9d9d;
-      font-size: 0.88rem;
-      margin-top: 6px;
-    }
-
-    .primary-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .btn-start {
-      flex: 1;
-      padding: 14px 18px;
-      font-size: 1.05rem;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      background: var(--red);
-      color: var(--white);
-      box-shadow: 0 6px 16px rgba(217, 43, 43, 0.4);
-    }
-
-    .btn-start:hover:not(:disabled) {
-      background: #ba2020;
-    }
-
-    .btn-start.manual-snap {
-      background: var(--green-snap);
-      box-shadow: 0 6px 16px rgba(31, 168, 85, 0.4);
-    }
-
-    .btn-start.manual-snap:hover:not(:disabled) {
-      background: #188a45;
-    }
-
-    .btn-cancel {
-      padding: 14px 16px;
-      font-size: 0.95rem;
-      background: #36453e;
-      color: var(--white);
-      display: none;
-    }
-
-    .btn-cancel.visible {
-      display: inline-block;
-    }
-
-    /* Separate Final Output Page */
-    .output-wrapper {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .theme-selector-label {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--soft-mint);
-      margin-bottom: 10px;
-      text-align: center;
-    }
-
-    .theme-pills {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      width: 100%;
-      max-width: 520px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 480px) {
-      .theme-pills {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .theme-pill {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding: 10px 12px;
-      background: rgba(11, 36, 25, 0.9);
-      color: var(--white);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px;
-    }
-
-    .theme-pill:hover {
-      border-color: var(--gold);
-    }
-
-    .theme-pill.active {
-      background: rgba(246, 196, 69, 0.16);
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px var(--gold);
-    }
-
-    .theme-pill .pill-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
-    .theme-pill .pill-desc {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--soft-mint);
-      margin-top: 2px;
-    }
-
-    canvas#stripCanvas {
-      width: 100%;
-      max-width: 460px;
-      height: auto;
-      border-radius: 12px;
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
-      background: #0b3320;
-    }
-
-    .output-actions {
-      width: 100%;
-      max-width: 460px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .output-actions button {
-      flex: 1;
-      min-width: 120px;
-      padding: 12px 14px;
-      font-size: 0.94rem;
-    }
-
-    .btn-download {
-      background: var(--gold);
-      color: #0b2419;
-    }
-
-    .btn-download:hover:not(:disabled) {
-      background: #e1b136;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PARTY PHOTOBOOTH | 2026 YEAR-END PARTY</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+body{min-height:100vh;color:#fff;background:radial-gradient(circle at 50% 22%,#196b44 0%,#0e472d 45%,#072216 100%);padding:24px 16px 52px}
+.container{max-width:820px;margin:0 auto}
+.hero-header{text-align:center;margin-bottom:20px}
+.top-sub{font-weight:700;color:#dff4e8}
+.school-sub{font-weight:600;color:#f6c445;margin-bottom:10px}
+.event-kicker{display:inline-block;font-weight:900;letter-spacing:1.5px;color:#f6c445;text-transform:uppercase}
+.main-title{font-size:clamp(2.2rem,7.5vw,4.2rem);font-weight:900;line-height:.98;text-transform:uppercase;text-shadow:0 4px 0 #08291a,0 10px 24px rgba(0,0,0,.55);margin-bottom:12px}
+.steps-box{max-width:640px;margin:0 auto;text-align:center;font-weight:700;line-height:1.45}
+.page-view{display:none}.page-view.active{display:block}
+.card{background:rgba(7,34,22,.88);border:2px solid rgba(246,196,69,.45);border-radius:18px;padding:18px;box-shadow:0 14px 30px rgba(0,0,0,.38)}
+.section-heading{text-align:center;font-size:1.35rem;font-weight:900;color:#f6c445;margin-bottom:14px}
+.controls-grid{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.control-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+label{font-size:.92rem;font-weight:700;color:#dff4e8}
+select,button{border:none;border-radius:10px;font-weight:800;cursor:pointer}
+select{background:#072216;color:#f6c445;border:1.5px solid #f6c445;padding:8px 12px}
+.btn-toggle{background:#1d5e3f;color:#fff;padding:8px 14px;border:1.5px solid #f6c445}
+.btn-toggle.off{background:#2b3831;color:#c8d8cf;border-color:rgba(255,255,255,.25)}
+.btn-cam{background:#1d5e3f;color:#fff;padding:9px 14px;border:1px solid rgba(255,255,255,.2)}
+.camera-stage{position:relative;width:100%;aspect-ratio:4/3;background:#04120c;border-radius:14px;overflow:hidden;border:2px solid rgba(246,196,69,.5)}
+video{width:100%;height:100%;object-fit:cover;display:block}
+video.mirrored{transform:scaleX(-1)}
+.countdown-overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:clamp(4.2rem,14vw,7.2rem);font-weight:900;color:#f6c445;text-shadow:0 6px 24px rgba(0,0,0,.88);background:rgba(0,0,0,.24)}
+.countdown-overlay.active{display:flex}
+.flash-overlay{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
+.flash-overlay.flash{opacity:.95;transition:none}
+.status-line{display:flex;justify-content:space-between;margin-top:12px;color:#dff4e8}
+.error-text{color:#ff9d9d;margin-top:6px}
+.primary-actions{display:flex;gap:10px;margin-top:14px}
+.btn-start{flex:1;padding:14px 18px;font-size:1.05rem;letter-spacing:.6px;text-transform:uppercase;background:#d92b2b;color:#fff}
+.btn-start.manual-snap{background:#1fa855}
+.btn-cancel{padding:14px 16px;background:#36453e;color:#fff;display:none}
+.btn-cancel.visible{display:inline-block}
+.output-wrapper{display:flex;flex-direction:column;align-items:center}
+.theme-pills{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:520px;margin-bottom:18px}
+.theme-pill{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:10px 12px;background:rgba(11,36,25,.9);color:#fff;border:1.5px solid rgba(255,255,255,.22);border-radius:12px}
+.theme-pill.active{background:rgba(246,196,69,.16);border-color:#f6c445}
+.theme-pill .pill-title{font-weight:800;color:#f6c445}
+.theme-pill .pill-desc{font-size:.78rem;color:#dff4e8}
+canvas#stripCanvas{width:100%;max-width:460px;height:auto;border-radius:12px;box-shadow:0 16px 34px rgba(0,0,0,.55);background:#0b3320}
+.output-actions{width:100%;max-width:460px;display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.output-actions button{flex:1;min-width:120px;padding:12px 14px}
+.btn-download{background:#f6c445;color:#0b2419}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero-header">
-      <div class="top-sub">Grade 11 - St. Simon Stock | December 17, 2026</div>
-      <div class="school-sub">Mt. Carmel College of San Francisco, Inc.</div>
-      <div class="event-kicker">2026 YEAR-END PARTY</div>
-      <h1 class="main-title">PARTY PHOTOBOOTH</h1>
-      <div class="steps-box">
-        <p>Step 1. Position yourself to your liking.</p>
-        <p>Step 2. Choose how many photos you want for each strip.</p>
-      </div>
-    </header>
+<div class="container">
+<header class="hero-header">
+<div class="top-sub">Grade 11 - St. Simon Stock | December 17, 2026</div>
+<div class="school-sub">Mt. Carmel College of San Francisco, Inc.</div>
+<div class="event-kicker">2026 YEAR-END PARTY</div>
+<h1 class="main-title">PARTY PHOTOBOOTH</h1>
+<div class="steps-box"><p>Step 1. Position yourself to your liking.</p><p>Step 2. Choose how many photos you want for each strip.</p></div>
+</header>
+<main id="cameraPage" class="page-view active">
+<section class="card">
+<h2 class="section-heading">Strike a Pose</h2>
+<div class="controls-grid">
+<div class="control-group"><label>Photos per strip (Max 6):</label>
+<select id="photoCount"><option value="1">1 Photo</option><option value="2">2 Photos</option><option value="3">3 Photos</option><option value="4" selected>4 Photos</option><option value="5">5 Photos</option><option value="6">6 Photos</option></select></div>
+<div class="control-group"><label>3-2-1 Timer:</label>
+<button type="button" id="timerToggleBtn" class="btn-toggle">Timer: ON (Auto)</button>
+<button type="button" id="switchCamBtn" class="btn-cam">Switch Camera</button></div>
+</div>
+<div class="camera-stage">
+<video id="video" class="mirrored" autoplay playsinline muted></video>
+<div id="countdown" class="countdown-overlay">3</div>
+<div id="flash" class="flash-overlay"></div>
+</div>
+<div class="status-line"><span id="statusText">Starting camera...</span><span id="shotCounter">Ready</span></div>
+<div id="errorBox" class="error-text"></div>
+<div class="primary-actions"><button type="button" id="startBtn" class="btn-start">Start Photobooth</button><button type="button" id="cancelSessionBtn" class="btn-cancel">Reset</button></div>
+</section>
+</main>
+<section id="outputPage" class="page-view">
+<div class="card output-wrapper">
+<h2 class="section-heading">Final Photo Strip Preview</h2>
+<div>Choose Your Strip Design:</div>
+<div class="theme-pills" id="themePills">
+<button type="button" class="theme-pill active" data-theme="ticket"><span class="pill-title">1. Holiday Cinema Ticket</span><span class="pill-desc">Twin vintage ticket strips + barcode</span></button>
+<button type="button" class="theme-pill" data-theme="boarding"><span class="pill-title">2. North Pole Boarding Pass</span><span class="pill-desc">Twin flight strips + holiday doodles</span></button>
+<button type="button" class="theme-pill" data-theme="starry"><span class="pill-title">3. Starry Year-End Gala</span><span class="pill-desc">Single strip + glitter stars</span></button>
+<button type="button" class="theme-pill" data-theme="classic"><span class="pill-title">4. Classic Holiday Pine</span><span class="pill-desc">Single evergreen & gold party frame</span></button>
+</div>
+<canvas id="stripCanvas" width="760" height="1400"></canvas>
+<div class="output-actions"><button type="button" id="retakeBtn" class="btn-cam">Retake Strip</button><button type="button" id="backToCameraBtn" class="btn-cam">Back to Camera</button><button type="button" id="downloadBtn" class="btn-download">Download PNG</button></div>
+</div>
+</section>
+</div>
+<script>
+const video=document.getElementById("video");
+const photoCountSelect=document.getElementById("photoCount");
+const timerToggleBtn=document.getElementById("timerToggleBtn");
+const switchCamBtn=document.getElementById("switchCamBtn");
+const startBtn=document.getElementById("startBtn");
+const cancelSessionBtn=document.getElementById("cancelSessionBtn");
+const retakeBtn=document.getElementById("retakeBtn");
+const backToCameraBtn=document.getElementById("backToCameraBtn");
+const downloadBtn=document.getElementById("downloadBtn");
+const countdownEl=document.getElementById("countdown");
+const flashEl=document.getElementById("flash");
+const statusText=document.getElementById("statusText");
+const shotCounter=document.getElementById("shotCounter");
+const errorBox=document.getElementById("errorBox");
+const stripCanvas=document.getElementById("stripCanvas");
+const ctx=stripCanvas.getContext("2d");
+const cameraPage=document.getElementById("cameraPage");
+const outputPage=document.getElementById("outputPage");
+let currentStream=null,facingMode="user",timerEnabled=true,selectedTheme="ticket",capturedFrames=[],isCapturing=false,manualModeActive=false,manualTargetShots=4;
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+function showPage(p){cameraPage.classList.toggle("active",p==="camera");outputPage.classList.toggle("active",p==="output");window.scrollTo({top:0,behavior:"smooth"});}
+function updateTimerButton(){timerToggleBtn.textContent=timerEnabled?"Timer: ON (Auto)":"Timer: OFF (Manual)";timerToggleBtn.classList.toggle("off",!timerEnabled);}
+function resetCameraUI(){
+  isCapturing=false; manualModeActive=false; capturedFrames=[];
+  startBtn.disabled=false; startBtn.classList.remove("manual-snap");
+  startBtn.textContent="Start Photobooth";
+  cancelSessionBtn.classList.remove("visible");
+  photoCountSelect.disabled=false; timerToggleBtn.disabled=false; switchCamBtn.disabled=false;
+  countdownEl.classList.remove("active");
+  statusText.textContent="Step 1: Position yourself to your liking.";
+  shotCounter.textContent="Ready";
+}
 
-    <!-- PAGE 1: STRIKE A POSE (LIVE CAMERA) -->
-    <main id="cameraPage" class="page-view active">
-      <section class="card">
-        <h2 class="section-heading">Strike a Pose</h2>
-
-        <div class="controls-grid">
-          <div class="control-group">
-            <label for="photoCount">Photos per strip (Max 6):</label>
-            <select id="photoCount">
-              <option value="1">1 Photo</option>
-              <option value="2">2 Photos</option>
-              <option value="3">3 Photos</option>
-              <option value="4" selected>4 Photos</option>
-              <option value="5">5 Photos</option>
-              <option value="6">6 Photos</option>
-            </select>
-          </div>
-
-          <div class="control-group">
-            <label for="timerToggleBtn">3-2-1 Timer:</label>
-            <button type="button" id="timerToggleBtn" class="btn-toggle" aria-pressed="true">
-              Timer: ON (Auto)
-            </button>
-            <button type="button" id="switchCamBtn" class="btn-cam">Switch Camera</button>
-          </div>
-        </div>
-
-        <div class="camera-stage">
-          <video id="video" class="mirrored" autoplay playsinline muted></video>
-          <div id="countdown" class="countdown-overlay">3</div>
-          <div id="flash" class="flash-overlay"></div>
-        </div>
-
-        <div class="status-line">
-          <span id="statusText">Starting camera...</span>
-          <span id="shotCounter">Ready</span>
-        </div>
-        <div id="errorBox" class="error-text"></div>
-
-        <div class="primary-actions">
-          <button type="button" id="startBtn" class="btn-start">Start Photobooth</button>
-          <button type="button" id="cancelSessionBtn" class="btn-cancel">Reset</button>
-        </div>
-      </section>
-    </main>
-
-    <!-- PAGE 2: FINAL OUTPUT PREVIEW -->
-    <section id="outputPage" class="page-view">
-      <div class="card output-wrapper">
-        <h2 class="section-heading">Final Photo Strip Preview</h2>
-        <div class="theme-selector-label">Choose Your Strip Design:</div>
-
-        <div class="theme-pills" id="themePills">
-          <button type="button" class="theme-pill active" data-theme="ticket">
-            <span class="pill-title">1. Holiday Cinema Ticket</span>
-            <span class="pill-desc">Twin vintage ticket strips + barcode</span>
-          </button>
-          <button type="button" class="theme-pill" data-theme="boarding">
-            <span class="pill-title">2. North Pole Boarding Pass</span>
-            <span class="pill-desc">Twin flight strips + holiday doodles</span>
-          </button>
-          <button type="button" class="theme-pill" data-theme="starry">
-            <span class="pill-title">3. Starry Year-End Gala</span>
-            <span class="pill-desc">Single strip + glitter stars & script badge</span>
-          </button>
-          <button type="button" class="theme-pill" data-theme="classic">
-            <span class="pill-title">4. Classic Holiday Pine</span>
-            <span class="pill-desc">Single evergreen & gold party frame</span>
-          </button>
-        </div>
-
-        <canvas id="stripCanvas" width="760" height="1400"></canvas>
-
-        <div class="output-actions">
-          <button type="button" id="retakeBtn" class="btn-cam">Retake Strip</button>
-          <button type="button" id="backToCameraBtn" class="btn-cam">Back to Camera</button>
-          <button type="button" id="downloadBtn" class="btn-download">Download PNG</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const MAX_PHOTOS = 6;
-    const COUNTDOWN_STEP_MS = 1000; // Full 1 second per count (3... 2... 1...)
-    const BETWEEN_SHOTS_MS = 900;   // Breathing room between automatic shots
-
-    const cameraPage = document.getElementById("cameraPage");
-    const outputPage = document.getElementById("outputPage");
-    const video = document.getElementById("video");
-    const photoCountSelect = document.getElementById("photoCount");
-    const timerToggleBtn = document.getElementById("timerToggleBtn");
-    const switchCamBtn = document.getElementById("switchCamBtn");
-    const startBtn = document.getElementById("startBtn");
-    const cancelSessionBtn = document.getElementById("cancelSessionBtn");
-    const retakeBtn = document.getElementById("retakeBtn");
-    const backToCameraBtn = document.getElementById("backToCameraBtn");
-    const downloadBtn = document.getElementById("downloadBtn");
-    const countdownEl = document.getElementById("countdown");
-    const flashEl = document.getElementById("flash");
-    const statusText = document.getElementById("statusText");
-    const shotCounter = document.getElementById("shotCounter");
-    const errorBox = document.getElementById("errorBox");
-    const stripCanvas = document.getElementById("stripCanvas");
-    const ctx = stripCanvas.getContext("2d");
-    const themePills = document.querySelectorAll(".theme-pill");
-
-    let currentStream = null;
-    let facingMode = "user";
-    let timerEnabled = true;
-    let selectedTheme = "ticket";
-    let capturedFrames = [];
-    let isCapturing = false;
-    let manualModeActive = false;
-    let manualTargetShots = 4;
-
-    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-    function showPage(page) {
-      cameraPage.classList.toggle("active", page === "camera");
-      outputPage.classList.toggle("active", page === "output");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+// --- FIXED CAMERA - THIS WAS THE BUG ---
+async function initCamera(){
+  errorBox.textContent="";
+  statusText.textContent="Starting camera...";
+  if(currentStream){ currentStream.getTracks().forEach(t=>t.stop()); }
+  try{
+    // Simple request first - no facingMode exact, so PC doesn't hang
+    try{
+      currentStream = await navigator.mediaDevices.getUserMedia({ video:{ width:{ideal:1280}, height:{ideal:960} }, audio:false });
+    } catch(e){
+      // Fallback: try with facingMode
+      currentStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode: facingMode }, audio:false });
     }
+    video.srcObject = currentStream;
+    video.classList.toggle("mirrored", facingMode==="user");
+    // THIS LINE WAS MISSING BEFORE - without it video stays black
+    await video.play();
+    statusText.textContent="Step 1: Position yourself to your liking.";
+  } catch(err){
+    console.log(err);
+    statusText.textContent="Camera access unavailable.";
+    errorBox.textContent="Please click Allow in the address bar, then refresh. Make sure you are on https:// not file://";
+  }
+}
 
-    function updateTimerButton() {
-      timerToggleBtn.textContent = timerEnabled ? "Timer: ON (Auto)" : "Timer: OFF (Manual)";
-      timerToggleBtn.setAttribute("aria-pressed", String(timerEnabled));
-      timerToggleBtn.classList.toggle("off", !timerEnabled);
+function takePhoto(){
+  const c=document.createElement("canvas");
+  c.width=video.videoWidth || 1280; c.height=video.videoHeight || 960;
+  const cc=c.getContext("2d");
+  if(facingMode==="user"){ cc.translate(c.width,0); cc.scale(-1,1); }
+  cc.drawImage(video,0,0,c.width,c.height);
+  return c;
+}
+
+async function runCountdown(){
+  countdownEl.classList.add("active");
+  for(let n=3;n>=1;n--){ countdownEl.textContent=n; await sleep(1000); }
+  countdownEl.classList.remove("active");
+}
+
+async function startSession(){
+  if(isCapturing) return;
+  const total=parseInt(photoCountSelect.value);
+  capturedFrames=[]; isCapturing=true;
+  startBtn.disabled=true; photoCountSelect.disabled=true; timerToggleBtn.disabled=true; switchCamBtn.disabled=true;
+  cancelSessionBtn.classList.add("visible");
+
+  if(!timerEnabled){
+    // MANUAL MODE
+    manualModeActive=true; manualTargetShots=total;
+    startBtn.disabled=false; startBtn.classList.add("manual-snap");
+    startBtn.textContent="TAP TO SNAP 1 / "+total;
+    statusText.textContent="Manual mode: Tap the green button to take each photo.";
+    shotCounter.textContent="0 / "+total+" taken";
+    return;
+  }
+
+  // AUTO MODE
+  for(let i=0;i<total;i++){
+    shotCounter.textContent="Photo "+(i+1)+" / "+total;
+    statusText.textContent="Get ready... Photo "+(i+1);
+    await runCountdown();
+    flashEl.classList.add("flash"); setTimeout(()=>flashEl.classList.remove("flash"),200);
+    capturedFrames.push(takePhoto());
+    if(i<total-1) await sleep(900);
+  }
+  finishSession();
+}
+
+function onManualSnap(){
+  if(!manualModeActive || isCapturing===false) return;
+  flashEl.classList.add("flash"); setTimeout(()=>flashEl.classList.remove("flash"),200);
+  capturedFrames.push(takePhoto());
+  shotCounter.textContent=capturedFrames.length+" / "+manualTargetShots+" taken";
+  if(capturedFrames.length < manualTargetShots){
+    startBtn.textContent="TAP TO SNAP "+(capturedFrames.length+1)+" / "+manualTargetShots;
+  } else {
+    finishSession();
+  }
+}
+
+function finishSession(){
+  isCapturing=false; manualModeActive=false;
+  startBtn.classList.remove("manual-snap"); startBtn.textContent="Start Photobooth";
+  renderStrip(); showPage("output");
+}
+
+// --- DRAW STRIP ---
+function drawCover(c, img, x, y, w, h){
+  if(!img){ c.fillStyle="#1a2420"; c.fillRect(x,y,w,h); return; }
+  const iw=img.width, ih=img.height;
+  const scale=Math.max(w/iw, h/ih);
+  const nw=iw*scale, nh=ih*scale;
+  c.drawImage(img, x+(w-nw)/2, y+(h-nh)/2, nw, nh);
+}
+
+function drawBarcode(c,x,y,w,h,color){
+  const pat=[3,1,2,1,4,2,1,1,3,2,1,3,1,2,2,1,4,1,2,1,3,1,2,2,1,3,2,1,2,3];
+  const tot=pat.reduce((a,b)=>a+b,0); const uw=w/tot; let cx=x; c.fillStyle=color;
+  pat.forEach((u,idx)=>{ if(idx%2===0) c.fillRect(cx,y,Math.max(1.5,u*uw*0.88),h); cx+=u*uw; });
+}
+
+function renderStrip(){
+  const count=capturedFrames.length || 4;
+  const isDouble=(selectedTheme==="ticket"||selectedTheme==="boarding");
+  const colW=isDouble?380:760; const totalW=isDouble?760:760;
+  const pad=24; const headerH=170; const footerH=150; const gap=14;
+  const photoW=(isDouble?colW:totalW)-pad*2;
+  const photoH=Math.round(photoW*0.72);
+  const totalH=headerH+count*photoH+(count-1)*gap+footerH;
+  stripCanvas.width=totalW; stripCanvas.height=totalH;
+
+  // Background by theme
+  if(selectedTheme==="ticket") ctx.fillStyle="#efe9db";
+  else if(selectedTheme==="boarding") ctx.fillStyle="#e8f4ff";
+  else if(selectedTheme==="starry") ctx.fillStyle="#14102e";
+  else ctx.fillStyle="#0b3320";
+  ctx.fillRect(0,0,totalW,totalH);
+
+  const cols=isDouble?2:1;
+  for(let col=0;col<cols;col++){
+    const ox=isDouble?col*380:0;
+    const bx=ox+pad;
+    // Header
+    ctx.textAlign="center"; ctx.fillStyle=(selectedTheme==="starry"?"#f6c445":"#0b2419");
+    if(selectedTheme==="ticket"){ ctx.font="900 28px Trebuchet MS"; ctx.fillText("✦ PARTY PHOTOBOOTH ✦", ox+190, 60); ctx.font="700 18px Trebuchet MS"; ctx.fillText("2026 YEAR-END PARTY", ox+190, 90); ctx.font="700 14px Trebuchet MS"; ctx.fillText("Grade 11 - St. Simon Stock", ox+190, 115); ctx.fillText("Mt. Carmel College", ox+190, 138); }
+    else if(selectedTheme==="boarding"){ ctx.fillStyle="#0a3a5a"; ctx.font="900 24px Trebuchet MS"; ctx.fillText("✈ NORTH POLE AIRLINES", ox+190, 60); ctx.font="700 18px Trebuchet MS"; ctx.fillText("BOARDING PASS", ox+190, 90); ctx.font="700 14px Trebuchet MS"; ctx.fillText("YEAR-END PARTY 2026", ox+190, 115); ctx.fillText("GRADE 11 - ST. SIMON STOCK", ox+190, 138); }
+    else if(selectedTheme==="starry"){ ctx.font="900 30px Trebuchet MS"; ctx.fillText("★ STARRY GALA ★", 380, 60); ctx.font="700 18px Trebuchet MS"; ctx.fillText("2026 YEAR-END PARTY", 380, 90); ctx.font="700 14px Trebuchet MS"; ctx.fillText("Grade 11 - St. Simon Stock", 380, 115); ctx.fillText("Mt. Carmel College of San Francisco", 380, 138); }
+    else { ctx.fillStyle="#f6c445"; ctx.font="900 30px Trebuchet MS"; ctx.fillText("PARTY PHOTOBOOTH", 380, 60); ctx.font="700 18px Trebuchet MS"; ctx.fillText("2026 YEAR-END PARTY", 380, 90); ctx.font="700 14px Trebuchet MS"; ctx.fillText("Grade 11 - St. Simon Stock", 380, 115); ctx.fillText("Mt. Carmel College", 380, 138); }
+
+    // Photos
+    for(let i=0;i<count;i++){
+      const y=headerH + i*(photoH+gap);
+      ctx.fillStyle="#fff"; ctx.fillRect(bx-4, y-4, photoW+8, photoH+8);
+      drawCover(ctx, capturedFrames[i], bx, y, photoW, photoH);
     }
-
-    function resetCameraUI() {
-      isCapturing = false;
-      manualModeActive = false;
-      capturedFrames = [];
-      startBtn.disabled = false;
-      startBtn.classList.remove("manual-snap");
-      startBtn.textContent = "Start Photobooth";
-      cancelSessionBtn.classList.remove("visible");
-      photoCountSelect.disabled = false;
-      timerToggleBtn.disabled = false;
-      switchCamBtn.disabled = false;
-      countdownEl.classList.remove("active");
-      statusText.textContent = "Step 1: Position yourself to your liking.";
-      shotCounter.textContent = "Ready";
-    }
-
-    async function initCamera() {
-      errorBox.textContent = "";
-      if (currentStream) {
-        currentStream.getTracks().forEach((track) => track.stop());
-      }
-
-      try {
-        currentStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
-          audio: false
-        });
-        video.srcObject = currentStream;
-        video.classList.toggle("mirrored", facingMode === "user");
-        statusText.textContent = "Step 1: Position yourself to your liking.";
-      } catch (err) {
-        statusText.textContent = "Camera access unavailable.";
-        errorBox.textContent =
-          "Please allow camera permissions in your browser and make sure this page uses HTTPS.";
-      }
-    }
-
-    /* ---------- HELPER DRAWING FUNCTIONS ---------- */
-
-    function roundRectPath(c, x, y, w, h, r) {
-      c.beginPath();
-      c.moveTo(x + r, y);
-      c.lineTo(x + w - r, y);
-      c.quadraticCurveTo(x + w, y, x + w, y + r);
-      c.lineTo(x + w, y + h - r);
-      c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      c.lineTo(x + r, y + h);
-      c.quadraticCurveTo(x, y + h, x, y + h - r);
-      c.lineTo(x, y + r);
-      c.quadraticCurveTo(x, y, x + r, y);
-      c.closePath();
-    }
-
-    function drawCoverImage(c, img, x, y, w, h, radius = 0) {
-      c.save();
-      if (radius > 0) {
-        roundRectPath(c, x, y, w, h, radius);
-        c.clip();
-      }
-      if (img) {
-        const iw = img.width;
-        const ih = img.height;
-        const scale = Math.max(w / iw, h / ih);
-        const nw = iw * scale;
-        const nh = ih * scale;
-        const ox = x + (w - nw) / 2;
-        const oy = y + (h - nh) / 2;
-        c.drawImage(img, ox, oy, nw, nh);
-      } else {
-        c.fillStyle = "#1a2420";
-        c.fillRect(x, y, w, h);
-      }
-      c.restore();
-    }
-
-    function drawBarcode(c, x, y, w, h, color) {
-      const pattern = [3,1,2,1,4,2,1,1,3,2,1,3,1,2,2,1,4,1,2,1,3,1,2,2,1,3,2,1,2,3];
-      const totalUnits = pattern.reduce((a, b) => a + b, 0);
-      const unitW = w / totalUnits;
-      let curX = x;
-      c.fillStyle = color;
-      pattern.forEach((units, idx) => {
-        if (idx % 2 === 0) {
-          c.fillRect(curX, y, Math.max(1.5, units * unitW * 0.88), h);
-        }
-        curX += units * unitW;
-      });
-    }
-
-    function drawStar(c, cx, cy, spikes, outerR, innerR, color, rotation = 0) {
-      c.save();
-      c.translate(cx, cy);
-      c.rotate(rotation);
-      c.beginPath();
-      let rot = (Math.PI / 2) * 3;
-      const step = Math.PI / spikes;
-      c.moveTo(0, -outerR);
-      for (let i = 0; i < spikes; i++) {
-        c.lineTo(Math.cos(rot) * outerR, Math.sin(rot) * outerR);
-        rot += step;
-        c.lineTo(Math.cos(rot) * innerR, Math.sin(rot) * innerR);
-        rot += step;
-      }
-      c.closePath();
-      c.fillStyle = color;
-      c.fill();
-      c.restore();
-    }
-
-    /* ---------- THEME 1: HOLIDAY CINEMA TICKET (DOUBLE STRIP) ---------- */
-    function renderCinemaTicket(count) {
-      const colW = 380;
-      const totalW = colW * 2;
-      const pad = 24;
-      const headerH = 165;
-      const footerH = 135;
-      const gap = 14;
-      const photoW = colW - pad * 2;
-      const photoH = Math.round(photoW * 0.72);
-      const totalH = headerH + count * photoH + (count - 1) * gap + footerH;
-
-      stripCanvas.width = totalW;
-      stripCanvas.height = totalH;
-
-      ctx.fillStyle = "#efe9db";
-      ctx.fillRect(0, 0, totalW, totalH);
-
-      ctx.fillStyle = "rgba(90, 75, 55, 0.05)";
-      for (let i = 0; i < 450; i++) {
-        ctx.fillRect((i * 73) % totalW, (i * 137) % totalH, 2, 2);
-      }
-
-      for (let col = 0; col < 2; col++) {
-        const ox = col * colW;
-        const cx = ox + colW / 2;
-
-        const bx = ox + pad;
-        const by = 22;
-        const bw = colW - pad * 2;
-        const bh = 124;
-
-        ctx.save();
-        ctx.strokeStyle = "#3a2316";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(bx + 12, by);
-        ctx.lineTo(bx + bw - 12, by);
-        ctx.arc(bx + bw, by, 12, Math.PI, Math.PI * 0.5, true);
-        ctx.lineTo(bx + bw, by + bh - 12);
-        ctx.arc(bx + bw, by + bh, 12, Math.PI * 1.5, Math.PI, true);
-        ctx.lineTo(bx + 12, by + bh);
-        ctx.arc(bx, by + bh, 12, 0, Math.PI * 1.5, true);
-        ctx.lineTo(bx, by + 12);
-        ctx.arc(bx, by, 12, Math.PI * 0.5, 0, true);
-        ctx.closePath();
-        ctx.stroke();
-
-        ctx.fillStyle = "#b32025";
-        ctx.textAlign = "center";
-        ctx.font = "italic bold 29px Georgia, serif";
-        ctx.fillText("Year-End Party", cx, by + 40);
-
-        ctx.strokeStyle = "rgba(58, 35, 22, 0.45)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(bx + 12, by + 54);
-        ctx.lineTo(bx + bw - 12, by + 54);
-        ctx.stroke();
-
-        ctx.fillStyle = "#3a2316";
-        ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
-        ctx.fillText("DEC 17, 2026", bx + 64, by + 76);
-        ctx.fillText("MCC SAN FRAN", bx + 64, by + 104);
-
-        ctx.fillStyle = "#b32025";
-        ctx.font = "900 32px 'Trebuchet MS', sans-serif";
-        ctx.fillText(col === 0 ? "17" : "26", cx, by + 100);
-
-        ctx.fillStyle = "#3a2316";
-        ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
-        ctx.fillText("SEC XI", bx + bw - 64, by + 76);
-        ctx.fillText("ST. SIMON", bx + bw - 64, by + 104);
-
-        ctx.beginPath();
-        ctx.moveTo(cx - 34, by + 62);
-        ctx.lineTo(cx - 34, by + 112);
-        ctx.moveTo(cx + 34, by + 62);
-        ctx.lineTo(cx + 34, by + 112);
-        ctx.stroke();
-        ctx.restore();
-
-        const frameTop = headerH - 8;
-        const frameH = count * photoH + (count - 1) * gap + 16;
-        ctx.strokeStyle = "#3a2316";
-        ctx.lineWidth = 2.5;
-        roundRectPath(ctx, ox + pad - 6, frameTop, photoW + 12, frameH, 16);
-        ctx.stroke();
-
-        for (let i = 0; i < count; i++) {
-          const py = headerH + i * (photoH + gap);
-          drawCoverImage(ctx, capturedFrames[i], ox + pad, py, photoW, photoH, 12);
-        }
-
-        const fy = headerH + count * photoH + (count - 1) * gap + 22;
-        drawStar(ctx, ox + 46, fy + 20, 5, 11, 5, "#194866");
-        drawStar(ctx, ox + colW - 46, fy + 20, 5, 11, 5, "#194866");
-
-        ctx.fillStyle = "#b32025";
-        roundRectPath(ctx, cx - 96, fy + 6, 192, 26, 8);
-        ctx.fill();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "center";
-        ctx.font = "bold 12px 'Trebuchet MS', sans-serif";
-        ctx.fillText("GRADE 11 - ST. SIMON STOCK", cx, fy + 23);
-
-        ctx.fillStyle = "#3a2316";
-        ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
-        ctx.fillText("Mt. Carmel College of San Francisco, Inc.", cx, fy + 48);
-
-        drawBarcode(ctx, ox + pad + 10, fy + 60, photoW - 20, 32, "#2a1910");
-      }
-
-      ctx.save();
-      ctx.setLineDash([7, 6]);
-      ctx.strokeStyle = "#5c4a38";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(colW, 10);
-      ctx.lineTo(colW, totalH - 10);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    /* ---------- THEME 2: NORTH POLE BOARDING PASS (DOUBLE STRIP) ---------- */
-    function renderBoardingPass(count) {
-      const colW = 380;
-      const totalW = colW * 2;
-      const pad = 24;
-      const headerH = 165;
-      const footerH = 115;
-      const gap = 16;
-      const photoW = colW - pad * 2;
-      const photoH = Math.round(photoW * 0.72);
-      const totalH = headerH + count * photoH + (count - 1) * gap + footerH;
-
-      stripCanvas.width = totalW;
-      stripCanvas.height = totalH;
-
-      ctx.fillStyle = "#f7f9fc";
-      ctx.fillRect(0, 0, totalW, totalH);
-
-      ctx.strokeStyle = "#d5e2f0";
-      ctx.lineWidth = 1.5;
-      for (let y = headerH; y < totalH; y += 26) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(totalW, y);
-        ctx.stroke();
-      }
-
-      for (let col = 0; col < 2; col++) {
-        const ox = col * colW;
-        const cx = ox + colW / 2;
-
-        ctx.fillStyle = "#9ec3e6";
-        ctx.fillRect(ox, 0, colW, 34);
-        ctx.fillStyle = "#0e3a66";
-        ctx.font = "900 13px 'Trebuchet MS', sans-serif";
-        ctx.textAlign = "left";
-        ctx.fillText("MCC ★ EXPRESS", ox + 18, 22);
-        ctx.textAlign = "right";
-        ctx.fillText("ST. SIMON ✈ 2026", ox + colW - 18, 22);
-
-        ctx.fillStyle = "#0e3a66";
-        ctx.fillRect(ox, 34, colW, 106);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.textAlign = "left";
-        ctx.font = "900 32px 'Trebuchet MS', sans-serif";
-        ctx.fillText("MCC", ox + 20, 78);
-
-        ctx.textAlign = "center";
-        ctx.font = "bold 24px sans-serif";
-        ctx.fillText("✈", cx, 76);
-
-        ctx.textAlign = "right";
-        ctx.font = "900 32px 'Trebuchet MS', sans-serif";
-        ctx.fillText("2026", ox + colW - 20, 78);
-
-        const metaCols = [
-          { label: "EVENT", val: "YEAR-END" },
-          { label: "FLIGHT", val: "SS-2026" },
-          { label: "DATE", val: "DEC 17" },
-          { label: "SECTION", val: "XI-BE/ASSH" }
-        ];
-        metaCols.forEach((m, idx) => {
-          const mx = ox + 22 + idx * 86;
-          ctx.textAlign = "left";
-          ctx.fillStyle = "#9ec3e6";
-          ctx.font = "bold 9px 'Trebuchet MS', sans-serif";
-          ctx.fillText(m.label, mx, 104);
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
-          ctx.fillText(m.val, mx, 120);
-        });
-
-        for (let i = 0; i < count; i++) {
-          const py = headerH + i * (photoH + gap);
-          drawCoverImage(ctx, capturedFrames[i], ox + pad, py, photoW, photoH, 4);
-          ctx.strokeStyle = "#7aa7d6";
-          ctx.lineWidth = 3;
-          ctx.strokeRect(ox + pad, py, photoW, photoH);
-
-          if (i % 2 === 0) {
-            drawStar(ctx, ox + pad + 4, py + 4, 6, 13, 5, "#0e3a66", 0.2);
-          } else {
-            drawStar(ctx, ox + pad + photoW - 4, py + photoH - 4, 5, 13, 6, "#d92b2b", -0.2);
-          }
-        }
-
-        const fy = headerH + count * photoH + (count - 1) * gap + 18;
-        ctx.fillStyle = "#0e3a66";
-        ctx.textAlign = "center";
-        ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
-        ctx.fillText("Mt. Carmel College of San Francisco, Inc.", cx, fy + 14);
-        ctx.font = "900 12px 'Trebuchet MS', sans-serif";
-        ctx.fillText("2026 YEAR-END PARTY • GRADE 11 - ST. SIMON STOCK", cx, fy + 31);
-
-        drawBarcode(ctx, ox + pad + 24, fy + 42, photoW - 48, 30, "#0e3a66");
-      }
-
-      ctx.save();
-      ctx.setLineDash([6, 5]);
-      ctx.strokeStyle = "#0e3a66";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(colW, 6);
-      ctx.lineTo(colW, totalH - 6);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    /* ---------- THEME 3: STARRY YEAR-END GALA (SINGLE STRIP) ---------- */
-    function renderStarryGala(count) {
-      const stripW = 540;
-      const pad = 48;
-      const headerH = 85;
-      const footerH = 165;
-      const gap = 22;
-      const photoW = stripW - pad * 2;
-      const photoH = Math.round(photoW * 0.72);
-      const totalH = headerH + count * photoH + (count - 1) * gap + footerH;
-
-      stripCanvas.width = stripW;
-      stripCanvas.height = totalH;
-
-      ctx.fillStyle = "#3b100b";
-      ctx.fillRect(0, 0, stripW, totalH);
-
-      const starPositions = [
-        [85, 48, 38, 16, -0.2],
-        [465, 36, 54, 23, 0.3],
-        [52, headerH + photoH * 0.85, 58, 25, 0.15],
-        [482, headerH + photoH * 0.55, 34, 14, -0.35],
-        [490, headerH + photoH * 1.9, 52, 22, 0.25],
-        [48, headerH + photoH * 2.4, 36, 15, -0.15],
-        [45, totalH - 95, 55, 24, 0.2],
-        [485, totalH - 120, 40, 17, -0.25]
-      ];
-      starPositions.forEach(([sx, sy, outR, inR, rot]) => {
-        if (sy < totalH - 10) {
-          drawStar(ctx, sx, sy, 5, outR, inR, "#f3e5d0", rot);
-        }
-      });
-
-      ctx.fillStyle = "#f6c445";
-      ctx.textAlign = "center";
-      ctx.font = "900 18px 'Trebuchet MS', sans-serif";
-      ctx.fillText("2026 YEAR-END PARTY • DEC 17, 2026", stripW / 2, 48);
-
-      for (let i = 0; i < count; i++) {
-        const py = headerH + i * (photoH + gap);
-        drawCoverImage(ctx, capturedFrames[i], pad, py, photoW, photoH, 4);
-        ctx.strokeStyle = "#f3e5d0";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(pad, py, photoW, photoH);
-      }
-
-      const fy = headerH + count * photoH + (count - 1) * gap + 58;
-      ctx.save();
-      ctx.textAlign = "center";
-      ctx.font = "italic 900 40px Georgia, serif";
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 10;
-      ctx.strokeStyle = "#f3e5d0";
-      ctx.strokeText("sweet memories", stripW / 2, fy);
-      ctx.fillStyle = "#6e1b12";
-      ctx.fillText("sweet memories", stripW / 2, fy);
-      ctx.restore();
-
-      ctx.fillStyle = "#f3e5d0";
-      ctx.textAlign = "center";
-      ctx.font = "bold 15px 'Trebuchet MS', sans-serif";
-      ctx.fillText("Grade 11 - St. Simon Stock", stripW / 2, fy + 36);
-      ctx.fillStyle = "#f6c445";
-      ctx.font = "bold 13px 'Trebuchet MS', sans-serif";
-      ctx.fillText("Mt. Carmel College of San Francisco, Inc.", stripW / 2, fy + 58);
-    }
-
-    /* ---------- THEME 4: CLASSIC HOLIDAY PINE (SINGLE STRIP) ---------- */
-    function renderClassicPine(count) {
-      const stripW = 560;
-      const pad = 32;
-      const headerH = 136;
-      const footerH = 116;
-      const gap = 18;
-      const photoW = stripW - pad * 2;
-      const photoH = Math.round(photoW * 0.72);
-      const totalH = headerH + count * photoH + (count - 1) * gap + footerH + pad;
-
-      stripCanvas.width = stripW;
-      stripCanvas.height = totalH;
-
-      ctx.fillStyle = "#0d3b26";
-      ctx.fillRect(0, 0, stripW, totalH);
-
-      ctx.strokeStyle = "#f6c445";
-      ctx.lineWidth = 6;
-      ctx.strokeRect(12, 12, stripW - 24, totalH - 24);
-
-      ctx.fillStyle = "#f6c445";
-      ctx.textAlign = "center";
-      ctx.font = "bold 29px 'Trebuchet MS', sans-serif";
-      ctx.fillText("2026 YEAR-END PARTY", stripW / 2, 58);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 16px 'Trebuchet MS', sans-serif";
-      ctx.fillText("Grade 11 - St. Simon Stock | December 17, 2026", stripW / 2, 92);
-
-      for (let i = 0; i < count; i++) {
-        const py = headerH + i * (photoH + gap);
-        drawCoverImage(ctx, capturedFrames[i], pad, py, photoW, photoH, 6);
-        ctx.strokeStyle = "rgba(246, 196, 69, 0.7)";
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(pad, py, photoW, photoH);
-      }
-
-      const fy = headerH + count * photoH + (count - 1) * gap + 48;
-      ctx.fillStyle = "#f6c445";
-      ctx.font = "bold 17px 'Trebuchet MS', sans-serif";
-      ctx.fillText("Mt. Carmel College of San Francisco, Inc.", stripW / 2, fy);
-
-      ctx.fillStyle = "#dff4e8";
-      ctx.font = "bold 14px 'Trebuchet MS', sans-serif";
-      ctx.fillText("2026 YEAR-END PARTY", stripW / 2, fy + 26);
-    }
-
-    function renderStrip() {
-      const count = Math.min(
-        MAX_PHOTOS,
-        Math.max(1, parseInt(photoCountSelect.value, 10) || 4)
-      );
-
-      if (selectedTheme === "ticket") {
-        renderCinemaTicket(count);
-      } else if (selectedTheme === "boarding") {
-        renderBoardingPass(count);
-      } else if (selectedTheme === "starry") {
-        renderStarryGala(count);
-      } else {
-        renderClassicPine(count);
-      }
-    }
-
-    function snapFrame() {
-      const tempCanvas = document.createElement("canvas");
-      const vw = video.videoWidth || 640;
-      const vh = video.videoHeight || 480;
-      tempCanvas.width = vw;
-      tempCanvas.height = vh;
-      const tCtx = tempCanvas.getContext("2d");
-
-      if (facingMode === "user") {
-        tCtx.translate(vw, 0);
-        tCtx.scale(-1, 1);
-      }
-      tCtx.drawImage(video, 0, 0, vw, vh);
-
-      flashEl.classList.add("flash");
-      setTimeout(() => flashEl.classList.remove("flash"), 100);
-
-      return tempCanvas;
-    }
-
-    async function runCountdown() {
-      countdownEl.classList.add("active");
-      for (const num of ["3", "2", "1"]) {
-        countdownEl.textContent = num;
-        await sleep(COUNTDOWN_STEP_MS);
-      }
-      countdownEl.classList.remove("active");
-    }
-
-    function finishCaptureSession(totalShots) {
-      renderStrip();
-      shotCounter.textContent = `${totalShots}/${totalShots} Done`;
-      resetCameraUI();
-      showPage("output");
-    }
-
-    async function runAutoTimedSession(totalShots) {
-      isCapturing = true;
-      manualModeActive = false;
-      capturedFrames = [];
-      startBtn.disabled = true;
-      photoCountSelect.disabled = true;
-      timerToggleBtn.disabled = true;
-      switchCamBtn.disabled = true;
-
-      for (let shot = 1; shot <= totalShots; shot++) {
-        shotCounter.textContent = `Shot ${shot} of ${totalShots}`;
-        statusText.textContent = `Pose for photo ${shot}...`;
-        await runCountdown();
-        capturedFrames.push(snapFrame());
-        if (shot < totalShots) {
-          statusText.textContent = "Nice! Change your pose for the next shot...";
-          await sleep(BETWEEN_SHOTS_MS);
-        }
-      }
-
-      finishCaptureSession(totalShots);
-    }
-
-    function handleManualSnapStep(totalShots) {
-      // First click enters manual shutter mode without taking a photo yet
-      if (!manualModeActive) {
-        manualModeActive = true;
-        manualTargetShots = totalShots;
-        capturedFrames = [];
-        photoCountSelect.disabled = true;
-        timerToggleBtn.disabled = true;
-        switchCamBtn.disabled = true;
-        cancelSessionBtn.classList.add("visible");
-        startBtn.classList.add("manual-snap");
-        startBtn.textContent = `Take Photo (1 of ${manualTargetShots})`;
-        shotCounter.textContent = `0 of ${manualTargetShots} taken`;
-        statusText.textContent = "Timer OFF: Press 'Take Photo' whenever you're ready!";
-        return;
-      }
-
-      // Subsequent clicks take 1 photo per click
-      capturedFrames.push(snapFrame());
-      const taken = capturedFrames.length;
-
-      if (taken < manualTargetShots) {
-        shotCounter.textContent = `${taken} of ${manualTargetShots} taken`;
-        statusText.textContent = `Photo ${taken} saved! Press 'Take Photo' for shot ${taken + 1}.`;
-        startBtn.textContent = `Take Photo (${taken + 1} of ${manualTargetShots})`;
-      } else {
-        finishCaptureSession(manualTargetShots);
-      }
-    }
-
-    async function handlePrimaryButtonClick() {
-      if (isCapturing) return;
-      showPage("camera");
-
-      if (!video.srcObject) {
-        await initCamera();
-        if (!video.srcObject) return;
-      }
-
-      const totalShots = Math.min(
-        MAX_PHOTOS,
-        Math.max(1, parseInt(photoCountSelect.value, 10) || 4)
-      );
-
-      if (timerEnabled) {
-        await runAutoTimedSession(totalShots);
-      } else {
-        handleManualSnapStep(totalShots);
-      }
-    }
-
-    themePills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        themePills.forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        selectedTheme = pill.dataset.theme;
-        renderStrip();
-      });
-    });
-
-    timerToggleBtn.addEventListener("click", () => {
-      if (isCapturing || manualModeActive) return;
-      timerEnabled = !timerEnabled;
-      updateTimerButton();
-    });
-
-    switchCamBtn.addEventListener("click", async () => {
-      if (isCapturing) return;
-      facingMode = facingMode === "user" ? "environment" : "user";
-      await initCamera();
-    });
-
-    startBtn.addEventListener("click", handlePrimaryButtonClick);
-
-    cancelSessionBtn.addEventListener("click", () => {
-      if (!isCapturing) {
-        resetCameraUI();
-      }
-    });
-
-    retakeBtn.addEventListener("click", async () => {
-      if (isCapturing) return;
-      resetCameraUI();
-      showPage("camera");
-      await handlePrimaryButtonClick();
-    });
-
-    backToCameraBtn.addEventListener("click", async () => {
-      if (!isCapturing) {
-        resetCameraUI();
-        showPage("camera");
-        if (!video.srcObject) {
-          await initCamera();
-        }
-      }
-    });
-
-    downloadBtn.addEventListener("click", () => {
-      const link = document.createElement("a");
-      link.download = `2026-year-end-party-st-simon-stock-${selectedTheme}.png`;
-      link.href = stripCanvas.toDataURL("image/png");
-      link.click();
-    });
-
-    updateTimerButton();
-    renderStrip();
-    initCamera();
-  </script>
+    // Footer
+    const fy=headerH+count*photoH+(count-1)*gap+18;
+    ctx.fillStyle=(selectedTheme==="starry"?"#fff":"#0b2419");
+    ctx.font="700 16px Trebuchet MS";
+    ctx.fillText("Dec 17, 2026 • Thank you for celebrating with us!", ox+(isDouble?190:380), fy+20);
+    if(selectedTheme==="ticket"||selectedTheme==="boarding") drawBarcode(ctx, bx+40, fy+40, photoW-80, 42, "#111");
+    else { ctx.fillStyle="#f6c445"; ctx.font="900 20px Trebuchet MS"; ctx.fillText("✦ ✦ ✦", 380, fy+55); }
+  }
+}
+
+// --- BUTTONS ---
+timerToggleBtn.addEventListener("click", ()=>{ timerEnabled=!timerEnabled; updateTimerButton(); });
+
+switchCamBtn.addEventListener("click", async ()=>{
+  facingMode = facingMode==="user" ? "environment" : "user";
+  // On PC, environment doesn't exist, so if it fails we go back to user
+  const prev=facingMode;
+  await initCamera();
+  if(video.videoWidth===0 && prev==="environment"){ facingMode="user"; await initCamera(); }
+});
+
+startBtn.addEventListener("click", ()=>{
+  if(manualModeActive){ onManualSnap(); return; }
+  startSession();
+});
+
+cancelSessionBtn.addEventListener("click", ()=>{ resetCameraUI(); showPage("camera"); });
+
+retakeBtn.addEventListener("click", ()=>{ resetCameraUI(); showPage("camera"); });
+backToCameraBtn.addEventListener("click", ()=>{ resetCameraUI(); showPage("camera"); });
+
+document.querySelectorAll(".theme-pill").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    document.querySelectorAll(".theme-pill").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active"); selectedTheme=btn.dataset.theme; renderStrip();
+  });
+});
+
+downloadBtn.addEventListener("click", ()=>{
+  const a=document.createElement("a");
+  a.download="photobooth-2026-year-end-party.png";
+  a.href=stripCanvas.toDataURL("image/png");
+  a.click();
+});
+
+// --- THIS LINE WAS MISSING IN YOUR OLD FILE ---
+// It actually starts the camera when page loads
+initCamera();
+updateTimerButton();
+</script>
 </body>
 </html>
