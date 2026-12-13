@@ -160,7 +160,7 @@ function takePhoto(){
   const cc=c.getContext("2d");
   if(facingMode==="user"){ cc.translate(c.width,0); cc.scale(-1,1); }
   cc.drawImage(video,0,0,c.width,c.height);
-  return c;
+  return c.toDataURL("image/png"); // save as permanent image, not temp canvas
 }
 
 async function runCountdown(){
@@ -217,8 +217,16 @@ function finishSession(){
 }
 
 // --- DRAW STRIP ---
-function drawCover(c, img, x, y, w, h){
-  if(!img){ c.fillStyle="#1a2420"; c.fillRect(x,y,w,h); return; }
+function loadImage(src){
+  return new Promise((resolve)=>{
+    const im=new Image();
+    im.onload=()=>resolve(im);
+    im.src=src;
+  });
+}
+async function drawCover(c, src, x, y, w, h){
+  if(!src){ c.fillStyle="#1a2420"; c.fillRect(x,y,w,h); return; }
+  const img=await loadImage(src);
   const iw=img.width, ih=img.height;
   const scale=Math.max(w/iw, h/ih);
   const nw=iw*scale, nh=ih*scale;
@@ -231,7 +239,7 @@ function drawBarcode(c,x,y,w,h,color){
   pat.forEach((u,idx)=>{ if(idx%2===0) c.fillRect(cx,y,Math.max(1.5,u*uw*0.88),h); cx+=u*uw; });
 }
 
-function renderStrip(){
+async function renderStrip(){
   const count=capturedFrames.length || 4;
   const isDouble=(selectedTheme==="ticket"||selectedTheme==="boarding");
   const colW=isDouble?380:760; const totalW=isDouble?760:760;
@@ -263,7 +271,7 @@ function renderStrip(){
     for(let i=0;i<count;i++){
       const y=headerH + i*(photoH+gap);
       ctx.fillStyle="#fff"; ctx.fillRect(bx-4, y-4, photoW+8, photoH+8);
-      drawCover(ctx, capturedFrames[i], bx, y, photoW, photoH);
+            await drawCover(ctx, capturedFrames[i], bx, y, photoW, photoH);
     }
     // Footer
     const fy=headerH+count*photoH+(count-1)*gap+18;
