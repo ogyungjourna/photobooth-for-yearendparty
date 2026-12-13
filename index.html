@@ -710,4 +710,499 @@
         ctx.moveTo(bx + 12, by);
         ctx.lineTo(bx + bw - 12, by);
         ctx.arc(bx + bw, by, 12, Math.PI, Math.PI * 0.5, true);
-        ctx.lineTo(bx + bw, by
+        ctx.lineTo(bx + bw, by + bh - 12);
+        ctx.arc(bx + bw, by + bh, 12, Math.PI * 1.5, Math.PI, true);
+        ctx.lineTo(bx + 12, by + bh);
+        ctx.arc(bx, by + bh, 12, 0, Math.PI * 1.5, true);
+        ctx.lineTo(bx, by + 12);
+        ctx.arc(bx, by, 12, Math.PI * 0.5, 0, true);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.fillStyle = "#b32025";
+        ctx.textAlign = "center";
+        ctx.font = "italic bold 29px Georgia, serif";
+        ctx.fillText("Year-End Party", cx, by + 40);
+
+        ctx.strokeStyle = "rgba(58, 35, 22, 0.45)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(bx + 12, by + 54);
+        ctx.lineTo(bx + bw - 12, by + 54);
+        ctx.stroke();
+
+        ctx.fillStyle = "#3a2316";
+        ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
+        ctx.fillText("DEC 17, 2026", bx + 64, by + 76);
+        ctx.fillText("MCC SAN FRAN", bx + 64, by + 104);
+
+        ctx.fillStyle = "#b32025";
+        ctx.font = "900 32px 'Trebuchet MS', sans-serif";
+        ctx.fillText(col === 0 ? "17" : "26", cx, by + 100);
+
+        ctx.fillStyle = "#3a2316";
+        ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
+        ctx.fillText("SEC XI", bx + bw - 64, by + 76);
+        ctx.fillText("ST. SIMON", bx + bw - 64, by + 104);
+
+        ctx.beginPath();
+        ctx.moveTo(cx - 34, by + 62);
+        ctx.lineTo(cx - 34, by + 112);
+        ctx.moveTo(cx + 34, by + 62);
+        ctx.lineTo(cx + 34, by + 112);
+        ctx.stroke();
+        ctx.restore();
+
+        const frameTop = headerH - 8;
+        const frameH = count * photoH + (count - 1) * gap + 16;
+        ctx.strokeStyle = "#3a2316";
+        ctx.lineWidth = 2.5;
+        roundRectPath(ctx, ox + pad - 6, frameTop, photoW + 12, frameH, 16);
+        ctx.stroke();
+
+        for (let i = 0; i < count; i++) {
+          const py = headerH + i * (photoH + gap);
+          drawCoverImage(ctx, capturedFrames[i], ox + pad, py, photoW, photoH, 12);
+        }
+
+        const fy = headerH + count * photoH + (count - 1) * gap + 22;
+        drawStar(ctx, ox + 46, fy + 20, 5, 11, 5, "#194866");
+        drawStar(ctx, ox + colW - 46, fy + 20, 5, 11, 5, "#194866");
+
+        ctx.fillStyle = "#b32025";
+        roundRectPath(ctx, cx - 96, fy + 6, 192, 26, 8);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.font = "bold 12px 'Trebuchet MS', sans-serif";
+        ctx.fillText("GRADE 11 - ST. SIMON STOCK", cx, fy + 23);
+
+        ctx.fillStyle = "#3a2316";
+        ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
+        ctx.fillText("Mt. Carmel College of San Francisco, Inc.", cx, fy + 48);
+
+        drawBarcode(ctx, ox + pad + 10, fy + 60, photoW - 20, 32, "#2a1910");
+      }
+
+      ctx.save();
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = "#5c4a38";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(colW, 10);
+      ctx.lineTo(colW, totalH - 10);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ---------- THEME 2: NORTH POLE BOARDING PASS (DOUBLE STRIP) ---------- */
+    function renderBoardingPass(count) {
+      const colW = 380;
+      const totalW = colW * 2;
+      const pad = 24;
+      const headerH = 165;
+      const footerH = 115;
+      const gap = 16;
+      const photoW = colW - pad * 2;
+      const photoH = Math.round(photoW * 0.72);
+      const totalH = headerH + count * photoH + (count - 1) * gap + footerH;
+
+      stripCanvas.width = totalW;
+      stripCanvas.height = totalH;
+
+      ctx.fillStyle = "#f7f9fc";
+      ctx.fillRect(0, 0, totalW, totalH);
+
+      ctx.strokeStyle = "#d5e2f0";
+      ctx.lineWidth = 1.5;
+      for (let y = headerH; y < totalH; y += 26) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(totalW, y);
+        ctx.stroke();
+      }
+
+      for (let col = 0; col < 2; col++) {
+        const ox = col * colW;
+        const cx = ox + colW / 2;
+
+        ctx.fillStyle = "#9ec3e6";
+        ctx.fillRect(ox, 0, colW, 34);
+        ctx.fillStyle = "#0e3a66";
+        ctx.font = "900 13px 'Trebuchet MS', sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("MCC ★ EXPRESS", ox + 18, 22);
+        ctx.textAlign = "right";
+        ctx.fillText("ST. SIMON ✈ 2026", ox + colW - 18, 22);
+
+        ctx.fillStyle = "#0e3a66";
+        ctx.fillRect(ox, 34, colW, 106);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "left";
+        ctx.font = "900 32px 'Trebuchet MS', sans-serif";
+        ctx.fillText("MCC", ox + 20, 78);
+
+        ctx.textAlign = "center";
+        ctx.font = "bold 24px sans-serif";
+        ctx.fillText("✈", cx, 76);
+
+        ctx.textAlign = "right";
+        ctx.font = "900 32px 'Trebuchet MS', sans-serif";
+        ctx.fillText("2026", ox + colW - 20, 78);
+
+        const metaCols = [
+          { label: "EVENT", val: "YEAR-END" },
+          { label: "FLIGHT", val: "SS-2026" },
+          { label: "DATE", val: "DEC 17" },
+          { label: "SECTION", val: "XI-BE/ASSH" }
+        ];
+        metaCols.forEach((m, idx) => {
+          const mx = ox + 22 + idx * 86;
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#9ec3e6";
+          ctx.font = "bold 9px 'Trebuchet MS', sans-serif";
+          ctx.fillText(m.label, mx, 104);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
+          ctx.fillText(m.val, mx, 120);
+        });
+
+        for (let i = 0; i < count; i++) {
+          const py = headerH + i * (photoH + gap);
+          drawCoverImage(ctx, capturedFrames[i], ox + pad, py, photoW, photoH, 4);
+          ctx.strokeStyle = "#7aa7d6";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(ox + pad, py, photoW, photoH);
+
+          if (i % 2 === 0) {
+            drawStar(ctx, ox + pad + 4, py + 4, 6, 13, 5, "#0e3a66", 0.2);
+          } else {
+            drawStar(ctx, ox + pad + photoW - 4, py + photoH - 4, 5, 13, 6, "#d92b2b", -0.2);
+          }
+        }
+
+        const fy = headerH + count * photoH + (count - 1) * gap + 18;
+        ctx.fillStyle = "#0e3a66";
+        ctx.textAlign = "center";
+        ctx.font = "bold 11px 'Trebuchet MS', sans-serif";
+        ctx.fillText("Mt. Carmel College of San Francisco, Inc.", cx, fy + 14);
+        ctx.font = "900 12px 'Trebuchet MS', sans-serif";
+        ctx.fillText("2026 YEAR-END PARTY • GRADE 11 - ST. SIMON STOCK", cx, fy + 31);
+
+        drawBarcode(ctx, ox + pad + 24, fy + 42, photoW - 48, 30, "#0e3a66");
+      }
+
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = "#0e3a66";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(colW, 6);
+      ctx.lineTo(colW, totalH - 6);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* ---------- THEME 3: STARRY YEAR-END GALA (SINGLE STRIP) ---------- */
+    function renderStarryGala(count) {
+      const stripW = 540;
+      const pad = 48;
+      const headerH = 85;
+      const footerH = 165;
+      const gap = 22;
+      const photoW = stripW - pad * 2;
+      const photoH = Math.round(photoW * 0.72);
+      const totalH = headerH + count * photoH + (count - 1) * gap + footerH;
+
+      stripCanvas.width = stripW;
+      stripCanvas.height = totalH;
+
+      ctx.fillStyle = "#3b100b";
+      ctx.fillRect(0, 0, stripW, totalH);
+
+      const starPositions = [
+        [85, 48, 38, 16, -0.2],
+        [465, 36, 54, 23, 0.3],
+        [52, headerH + photoH * 0.85, 58, 25, 0.15],
+        [482, headerH + photoH * 0.55, 34, 14, -0.35],
+        [490, headerH + photoH * 1.9, 52, 22, 0.25],
+        [48, headerH + photoH * 2.4, 36, 15, -0.15],
+        [45, totalH - 95, 55, 24, 0.2],
+        [485, totalH - 120, 40, 17, -0.25]
+      ];
+      starPositions.forEach(([sx, sy, outR, inR, rot]) => {
+        if (sy < totalH - 10) {
+          drawStar(ctx, sx, sy, 5, outR, inR, "#f3e5d0", rot);
+        }
+      });
+
+      ctx.fillStyle = "#f6c445";
+      ctx.textAlign = "center";
+      ctx.font = "900 18px 'Trebuchet MS', sans-serif";
+      ctx.fillText("2026 YEAR-END PARTY • DEC 17, 2026", stripW / 2, 48);
+
+      for (let i = 0; i < count; i++) {
+        const py = headerH + i * (photoH + gap);
+        drawCoverImage(ctx, capturedFrames[i], pad, py, photoW, photoH, 4);
+        ctx.strokeStyle = "#f3e5d0";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(pad, py, photoW, photoH);
+      }
+
+      const fy = headerH + count * photoH + (count - 1) * gap + 58;
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = "italic 900 40px Georgia, serif";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "#f3e5d0";
+      ctx.strokeText("sweet memories", stripW / 2, fy);
+      ctx.fillStyle = "#6e1b12";
+      ctx.fillText("sweet memories", stripW / 2, fy);
+      ctx.restore();
+
+      ctx.fillStyle = "#f3e5d0";
+      ctx.textAlign = "center";
+      ctx.font = "bold 15px 'Trebuchet MS', sans-serif";
+      ctx.fillText("Grade 11 - St. Simon Stock", stripW / 2, fy + 36);
+      ctx.fillStyle = "#f6c445";
+      ctx.font = "bold 13px 'Trebuchet MS', sans-serif";
+      ctx.fillText("Mt. Carmel College of San Francisco, Inc.", stripW / 2, fy + 58);
+    }
+
+    /* ---------- THEME 4: CLASSIC HOLIDAY PINE (SINGLE STRIP) ---------- */
+    function renderClassicPine(count) {
+      const stripW = 560;
+      const pad = 32;
+      const headerH = 136;
+      const footerH = 116;
+      const gap = 18;
+      const photoW = stripW - pad * 2;
+      const photoH = Math.round(photoW * 0.72);
+      const totalH = headerH + count * photoH + (count - 1) * gap + footerH + pad;
+
+      stripCanvas.width = stripW;
+      stripCanvas.height = totalH;
+
+      ctx.fillStyle = "#0d3b26";
+      ctx.fillRect(0, 0, stripW, totalH);
+
+      ctx.strokeStyle = "#f6c445";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(12, 12, stripW - 24, totalH - 24);
+
+      ctx.fillStyle = "#f6c445";
+      ctx.textAlign = "center";
+      ctx.font = "bold 29px 'Trebuchet MS', sans-serif";
+      ctx.fillText("2026 YEAR-END PARTY", stripW / 2, 58);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 16px 'Trebuchet MS', sans-serif";
+      ctx.fillText("Grade 11 - St. Simon Stock | December 17, 2026", stripW / 2, 92);
+
+      for (let i = 0; i < count; i++) {
+        const py = headerH + i * (photoH + gap);
+        drawCoverImage(ctx, capturedFrames[i], pad, py, photoW, photoH, 6);
+        ctx.strokeStyle = "rgba(246, 196, 69, 0.7)";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(pad, py, photoW, photoH);
+      }
+
+      const fy = headerH + count * photoH + (count - 1) * gap + 48;
+      ctx.fillStyle = "#f6c445";
+      ctx.font = "bold 17px 'Trebuchet MS', sans-serif";
+      ctx.fillText("Mt. Carmel College of San Francisco, Inc.", stripW / 2, fy);
+
+      ctx.fillStyle = "#dff4e8";
+      ctx.font = "bold 14px 'Trebuchet MS', sans-serif";
+      ctx.fillText("2026 YEAR-END PARTY", stripW / 2, fy + 26);
+    }
+
+    function renderStrip() {
+      const count = Math.min(
+        MAX_PHOTOS,
+        Math.max(1, parseInt(photoCountSelect.value, 10) || 4)
+      );
+
+      if (selectedTheme === "ticket") {
+        renderCinemaTicket(count);
+      } else if (selectedTheme === "boarding") {
+        renderBoardingPass(count);
+      } else if (selectedTheme === "starry") {
+        renderStarryGala(count);
+      } else {
+        renderClassicPine(count);
+      }
+    }
+
+    function snapFrame() {
+      const tempCanvas = document.createElement("canvas");
+      const vw = video.videoWidth || 640;
+      const vh = video.videoHeight || 480;
+      tempCanvas.width = vw;
+      tempCanvas.height = vh;
+      const tCtx = tempCanvas.getContext("2d");
+
+      if (facingMode === "user") {
+        tCtx.translate(vw, 0);
+        tCtx.scale(-1, 1);
+      }
+      tCtx.drawImage(video, 0, 0, vw, vh);
+
+      flashEl.classList.add("flash");
+      setTimeout(() => flashEl.classList.remove("flash"), 100);
+
+      return tempCanvas;
+    }
+
+    async function runCountdown() {
+      countdownEl.classList.add("active");
+      for (const num of ["3", "2", "1"]) {
+        countdownEl.textContent = num;
+        await sleep(COUNTDOWN_STEP_MS);
+      }
+      countdownEl.classList.remove("active");
+    }
+
+    function finishCaptureSession(totalShots) {
+      renderStrip();
+      shotCounter.textContent = `${totalShots}/${totalShots} Done`;
+      resetCameraUI();
+      showPage("output");
+    }
+
+    async function runAutoTimedSession(totalShots) {
+      isCapturing = true;
+      manualModeActive = false;
+      capturedFrames = [];
+      startBtn.disabled = true;
+      photoCountSelect.disabled = true;
+      timerToggleBtn.disabled = true;
+      switchCamBtn.disabled = true;
+
+      for (let shot = 1; shot <= totalShots; shot++) {
+        shotCounter.textContent = `Shot ${shot} of ${totalShots}`;
+        statusText.textContent = `Pose for photo ${shot}...`;
+        await runCountdown();
+        capturedFrames.push(snapFrame());
+        if (shot < totalShots) {
+          statusText.textContent = "Nice! Change your pose for the next shot...";
+          await sleep(BETWEEN_SHOTS_MS);
+        }
+      }
+
+      finishCaptureSession(totalShots);
+    }
+
+    function handleManualSnapStep(totalShots) {
+      // First click enters manual shutter mode without taking a photo yet
+      if (!manualModeActive) {
+        manualModeActive = true;
+        manualTargetShots = totalShots;
+        capturedFrames = [];
+        photoCountSelect.disabled = true;
+        timerToggleBtn.disabled = true;
+        switchCamBtn.disabled = true;
+        cancelSessionBtn.classList.add("visible");
+        startBtn.classList.add("manual-snap");
+        startBtn.textContent = `Take Photo (1 of ${manualTargetShots})`;
+        shotCounter.textContent = `0 of ${manualTargetShots} taken`;
+        statusText.textContent = "Timer OFF: Press 'Take Photo' whenever you're ready!";
+        return;
+      }
+
+      // Subsequent clicks take 1 photo per click
+      capturedFrames.push(snapFrame());
+      const taken = capturedFrames.length;
+
+      if (taken < manualTargetShots) {
+        shotCounter.textContent = `${taken} of ${manualTargetShots} taken`;
+        statusText.textContent = `Photo ${taken} saved! Press 'Take Photo' for shot ${taken + 1}.`;
+        startBtn.textContent = `Take Photo (${taken + 1} of ${manualTargetShots})`;
+      } else {
+        finishCaptureSession(manualTargetShots);
+      }
+    }
+
+    async function handlePrimaryButtonClick() {
+      if (isCapturing) return;
+      showPage("camera");
+
+      if (!video.srcObject) {
+        await initCamera();
+        if (!video.srcObject) return;
+      }
+
+      const totalShots = Math.min(
+        MAX_PHOTOS,
+        Math.max(1, parseInt(photoCountSelect.value, 10) || 4)
+      );
+
+      if (timerEnabled) {
+        await runAutoTimedSession(totalShots);
+      } else {
+        handleManualSnapStep(totalShots);
+      }
+    }
+
+    themePills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        themePills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedTheme = pill.dataset.theme;
+        renderStrip();
+      });
+    });
+
+    timerToggleBtn.addEventListener("click", () => {
+      if (isCapturing || manualModeActive) return;
+      timerEnabled = !timerEnabled;
+      updateTimerButton();
+    });
+
+    switchCamBtn.addEventListener("click", async () => {
+      if (isCapturing) return;
+      facingMode = facingMode === "user" ? "environment" : "user";
+      await initCamera();
+    });
+
+    startBtn.addEventListener("click", handlePrimaryButtonClick);
+
+    cancelSessionBtn.addEventListener("click", () => {
+      if (!isCapturing) {
+        resetCameraUI();
+      }
+    });
+
+    retakeBtn.addEventListener("click", async () => {
+      if (isCapturing) return;
+      resetCameraUI();
+      showPage("camera");
+      await handlePrimaryButtonClick();
+    });
+
+    backToCameraBtn.addEventListener("click", async () => {
+      if (!isCapturing) {
+        resetCameraUI();
+        showPage("camera");
+        if (!video.srcObject) {
+          await initCamera();
+        }
+      }
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = `2026-year-end-party-st-simon-stock-${selectedTheme}.png`;
+      link.href = stripCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    updateTimerButton();
+    renderStrip();
+    initCamera();
+  </script>
+</body>
+</html>
