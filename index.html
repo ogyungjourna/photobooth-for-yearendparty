@@ -298,6 +298,13 @@ backToCameraBtn.addEventListener("click", ()=>{ resetCameraUI(); showPage("camer
 
 document.querySelectorAll(".theme-pill").forEach(btn=>{
   btn.addEventListener("click", ()=>{
+    // DON'T redraw if there are no photos yet - that's what made them disappear
+    if(capturedFrames.length === 0){
+      // Just highlight the button, don't clear the canvas
+      document.querySelectorAll(".theme-pill").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active"); selectedTheme=btn.dataset.theme;
+      return;
+    }
     document.querySelectorAll(".theme-pill").forEach(b=>b.classList.remove("active"));
     btn.classList.add("active"); selectedTheme=btn.dataset.theme; renderStrip();
   });
